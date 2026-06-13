@@ -1,18 +1,40 @@
-def kalikan_matriks_vektor(A, v):
-    pilihan_x = A[0][0] * v[0] + A[0][1] * v[1]
-    pilihan_y = A[1][0] * v[0] + A[1][1] * v[1]
-    return [pilihan_x, pilihan_y]
+def mult(A, B):
+    baris_A = len(A)
+    kolom_A = len(A[0])
+    baris_B = len(B)
+    kolom_B = len(B[0])
 
-def kalikan_skalar_vektor(lambd, v):
-    return [lambd * v[0], lambd * v[1]]
+    if kolom_A != baris_B:
+        raise ValueError
+    C = [[0 for _ in range(kolom_B)] for _ in range(baris_A)]
+    for i in range(baris_A):
+        for k in range(kolom_B):
+            for j in range(kolom_A):
+                C[i][k] += A[i][j] * B[j][k]
+                
+    return C
 
-def cek_persamaan_eigen(A, v, lambd):
-    kiri = kalikan_matriks_vektor(A, v)
-    kanan = kalikan_skalar_vektor(lambd, v)
-    if kiri == kanan:
-        print(f"Benar! Vektor {v} adalah eigenvector[cite: 37, 48].")
-        print(f"Arahnya tidak berubah, hanya diskalakan sebesar nilai eigen: {lambd}[cite: 37].")
-        return True
-    else:
-        print(f"Salah. Vektor {v} bukan eigenvector dari matriks tersebut.")
-        return False
+def norm(A):
+    kuadrat = 0
+    for baris in A:
+        for elemen in baris:
+            kuadrat += elemen ** 2
+            
+    return kuadrat ** 0.5
+
+def invers(A):
+    if len(A) != 2 or len(A[0]) != 2:
+        raise ValueError
+
+    a, b = A[0][0], A[0][1]
+    c, d = A[1][0], A[1][1]
+    det = (a * d) - (b * c)
+
+    if det == 0:
+        raise ValueError
+    invers = [
+        [d / det, -b / det],
+        [-c / det, a / det]
+    ]
+    
+    return invers
